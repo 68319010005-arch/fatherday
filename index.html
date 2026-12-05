@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การ์ดวันพ่อสุดพิเศษ ถึงพ่อเปี๊ยก</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-controls">
+        <button class="btn-icon" onclick="openEditModal()">✏️ ปรับแต่งข้อความ</button>
+    </div>
+
+    <div class="container">
+        <!-- Screen 1: Intro -->
+        <div id="intro-screen" class="screen active">
+            <div class="envelope-icon">💌</div>
+            <h1>มีการ์ดพิเศษส่งถึง <span id="intro-recipient">พ่อเปี๊ยก</span></h1>
+            <p class="subtitle">
+                แต่ก่อนจะเปิดอ่านข้อความข้างใน<br>
+                มาช่วยกันสะสมพลังความรักให้ครบ 100% ก่อนนะครับ 💙
+            </p>
+            <button class="primary-btn" onclick="startGame()">
+                <span>🎮 เริ่มเล่นเกมปลดล็อกการ์ด</span>
+            </button>
+        </div>
+
+        <!-- Screen 2: Mini Game -->
+        <div id="game-screen" class="screen">
+            <div class="progress-wrapper">
+                <div class="progress-header">
+                    <span>พลังความรักถึงพ่อ</span>
+                    <span id="score-text">0 / 10 ดวง (0%)</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progress-fill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+            <p style="font-size: 0.88rem; color: #64748b;">แตะที่หัวใจและของขวัญที่ลอยขึ้นมาให้ครบ 10 ดวง!</p>
+            <div id="game-area" class="game-area"></div>
+        </div>
+
+        <!-- Screen 3: Card Content -->
+        <div id="card-screen" class="screen">
+            <div class="card-box">
+                <div class="card-to">ถึง... <span id="display-recipient">พ่อเปี๊ยก</span></div>
+                <div id="display-message" class="card-message">สุขสันต์วันพ่อนะครับ ❤️ ขอบคุณคุณพ่อที่คอยดูแล ทุ่มเททำงานหนัก และเป็นกำลังใจให้ลูกเสมอมา ขอให้พ่อมีสุขภาพแข็งแรง ไม่เจ็บไม่ป่วย มีความสุขในทุก ๆ วัน ยิ้มเยอะ ๆ คิดหวังสิ่งใดก็ขอให้สมปรารถนา และขอให้ร่ำรวย มีเงินเยอะ ๆ ให้ลูกใช้ไปนาน ๆ นะครับ รักพ่อครับ ❤️</div>
+                <hr class="card-divider">
+                <div class="card-footer">
+                    <div class="card-regards">ด้วยรักและเคารพอย่างสูง</div>
+                    <div id="display-sender" class="card-from">จากปิ๊ก 💙</div>
+                </div>
+            </div>
+            <button class="replay-link" onclick="resetGame()">🔄 เล่นมินิเกมอีกครั้ง</button>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal-overlay">
+        <div class="modal-card">
+            <h2>✏️ แก้ไขข้อความในการ์ด</h2>
+            <div class="form-group">
+                <label>ถึง (ชื่อผู้รับ)</label>
+                <input type="text" id="input-recipient" placeholder="เช่น พ่อเปี๊ยก">
+            </div>
+            <div class="form-group">
+                <label>ข้อความอวยพร</label>
+                <textarea id="input-message" rows="5" placeholder="เขียนคำอวยพรให้คุณพ่อ..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>ลงชื่อผู้ส่ง</label>
+                <input type="text" id="input-sender" placeholder="เช่น จากปิ๊ก 💙">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="resetDefaults()">คืนค่าเริ่มต้น</button>
+                <button class="btn-secondary" onclick="closeEditModal()">ยกเลิก</button>
+                <button class="btn-save" onclick="saveCustomData()">บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
